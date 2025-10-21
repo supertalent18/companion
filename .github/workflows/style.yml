@@ -14,12 +14,12 @@ jobs:
         os: [ubuntu-latest]
         python: [3.9]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
           architecture: x64
-      - uses: abatilo/actions-poetry@v3
+      - uses: abatilo/actions-poetry@v4
         with:
           poetry-version: "1.8.2"
       - name: Resolve dependencies
@@ -40,12 +40,12 @@ jobs:
         os: [ubuntu-latest]
         python: [3.9]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
           architecture: x64
-      - uses: abatilo/actions-poetry@v3
+      - uses: abatilo/actions-poetry@v4
         with:
           poetry-version: "1.8.2"
       - name: Resolve dependencies
@@ -66,12 +66,12 @@ jobs:
         os: [ubuntu-latest]
         python: [3.9]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
           architecture: x64
-      - uses: abatilo/actions-poetry@v3
+      - uses: abatilo/actions-poetry@v4
         with:
           poetry-version: "1.8.2"
       - name: Resolve dependencies
@@ -92,12 +92,12 @@ jobs:
         os: [ubuntu-latest]
         python: [3.9]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
           architecture: x64
-      - uses: abatilo/actions-poetry@v3
+      - uses: abatilo/actions-poetry@v4
         with:
           poetry-version: "1.8.2"
       - name: Resolve dependencies
