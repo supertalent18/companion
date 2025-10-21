@@ -10,11 +10,11 @@ jobs:
   pytest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.9"
-      - uses: abatilo/actions-poetry@v3
+      - uses: abatilo/actions-poetry@v4
         with:
           poetry-version: "1.8.2"
       - name: Resolve dependencies
@@ -30,7 +30,7 @@ jobs:
           docker compose -f docker-compose.dev.yml exec -T backend pytest --cov=app --cov-report xml tests/
           docker compose -f docker-compose.dev.yml cp backend:/app/coverage.xml ./coverage-src.xml
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           file: ./coverage-src.xml
@@ -39,11 +39,11 @@ jobs:
   migrations:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.9"
-      - uses: abatilo/actions-poetry@v3
+      - uses: abatilo/actions-poetry@v4
         with:
           poetry-version: "1.8.2"
       - name: Resolve dependencies
@@ -72,7 +72,7 @@ jobs:
       matrix:
         os: [ubuntu-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Check the headers
